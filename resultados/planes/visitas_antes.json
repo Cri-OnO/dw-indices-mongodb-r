@@ -1,0 +1,97 @@
+{
+    "consulta": {
+        "find": "articulos_20261211_230614_7436",
+        "filter": {
+            "visitas": {
+                "$gt": 45000
+            }
+        },
+        "projection": {
+            "_id": 0,
+            "id_articulo": 1,
+            "titulo": 1
+        },
+        "limit": 500100,
+        "singleBatch": true
+    },
+    "winningPlan": {
+        "isCached": false,
+        "stage": "LIMIT",
+        "limitAmount": 500100,
+        "inputStage": {
+            "stage": "PROJECTION_SIMPLE",
+            "transformBy": {
+                "_id": 0,
+                "id_articulo": 1,
+                "titulo": 1
+            },
+            "inputStage": {
+                "stage": "COLLSCAN",
+                "filter": {
+                    "visitas": {
+                        "$gt": 45000
+                    }
+                },
+                "direction": "forward"
+            }
+        }
+    },
+    "executionStats": {
+        "executionSuccess": true,
+        "nReturned": 50248,
+        "executionTimeMillis": 218,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 500100,
+        "executionStages": {
+            "isCached": false,
+            "stage": "LIMIT",
+            "nReturned": 50248,
+            "executionTimeMillisEstimate": 219,
+            "works": 500101,
+            "advanced": 50248,
+            "needTime": 449852,
+            "needYield": 0,
+            "saveState": 13,
+            "restoreState": 13,
+            "isEOF": 1,
+            "limitAmount": 500100,
+            "inputStage": {
+                "stage": "PROJECTION_SIMPLE",
+                "nReturned": 50248,
+                "executionTimeMillisEstimate": 215,
+                "works": 500101,
+                "advanced": 50248,
+                "needTime": 449852,
+                "needYield": 0,
+                "saveState": 13,
+                "restoreState": 13,
+                "isEOF": 1,
+                "transformBy": {
+                    "_id": 0,
+                    "id_articulo": 1,
+                    "titulo": 1
+                },
+                "inputStage": {
+                    "stage": "COLLSCAN",
+                    "filter": {
+                        "visitas": {
+                            "$gt": 45000
+                        }
+                    },
+                    "nReturned": 50248,
+                    "executionTimeMillisEstimate": 184,
+                    "works": 500101,
+                    "advanced": 50248,
+                    "needTime": 449852,
+                    "needYield": 0,
+                    "saveState": 13,
+                    "restoreState": 13,
+                    "isEOF": 1,
+                    "direction": "forward",
+                    "docsExamined": 500100
+                }
+            }
+        }
+    }
+}
+

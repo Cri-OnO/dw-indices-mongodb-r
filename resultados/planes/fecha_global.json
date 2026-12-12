@@ -1,0 +1,102 @@
+{
+    "consulta": {
+        "find": "articulos_20261211_230614_7436",
+        "filter": {
+
+        },
+        "projection": {
+            "_id": 0,
+            "id_articulo": 1,
+            "titulo": 1
+        },
+        "limit": 25,
+        "singleBatch": true,
+        "sort": {
+            "fecha_publicacion": -1
+        }
+    },
+    "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+            "_id": 0,
+            "id_articulo": 1,
+            "titulo": 1
+        },
+        "inputStage": {
+            "stage": "SORT",
+            "sortPattern": {
+                "fecha_publicacion": -1
+            },
+            "memLimit": 104857600,
+            "limitAmount": 25,
+            "type": "simple",
+            "inputStage": {
+                "stage": "COLLSCAN",
+                "direction": "forward"
+            }
+        }
+    },
+    "executionStats": {
+        "executionSuccess": true,
+        "nReturned": 25,
+        "executionTimeMillis": 290,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 500100,
+        "executionStages": {
+            "isCached": false,
+            "stage": "PROJECTION_SIMPLE",
+            "nReturned": 25,
+            "executionTimeMillisEstimate": 286,
+            "works": 500127,
+            "advanced": 25,
+            "needTime": 500101,
+            "needYield": 0,
+            "saveState": 16,
+            "restoreState": 16,
+            "isEOF": 1,
+            "transformBy": {
+                "_id": 0,
+                "id_articulo": 1,
+                "titulo": 1
+            },
+            "inputStage": {
+                "stage": "SORT",
+                "nReturned": 25,
+                "executionTimeMillisEstimate": 286,
+                "works": 500127,
+                "advanced": 25,
+                "needTime": 500101,
+                "needYield": 0,
+                "saveState": 16,
+                "restoreState": 16,
+                "isEOF": 1,
+                "sortPattern": {
+                    "fecha_publicacion": -1
+                },
+                "memLimit": 104857600,
+                "limitAmount": 25,
+                "type": "simple",
+                "totalDataSizeSorted": 4484,
+                "usedDisk": false,
+                "spills": 0,
+                "spilledDataStorageSize": 0,
+                "inputStage": {
+                    "stage": "COLLSCAN",
+                    "nReturned": 500100,
+                    "executionTimeMillisEstimate": 162,
+                    "works": 500101,
+                    "advanced": 500100,
+                    "needTime": 0,
+                    "needYield": 0,
+                    "saveState": 16,
+                    "restoreState": 16,
+                    "isEOF": 1,
+                    "direction": "forward",
+                    "docsExamined": 500100
+                }
+            }
+        }
+    }
+}
+

@@ -1,0 +1,12 @@
+{
+    "documentos": 500100,
+    "coincidencias": 1000,
+    "MongoDB": "8.0.16",
+    "R": "4.6.2",
+    "mongolite": "4.1.0",
+    "ggplot2": "4.0.5",
+    "fecha": "2026-12-11",
+    "rstudio": true,
+    "motor": "WiredTiger"
+}
+

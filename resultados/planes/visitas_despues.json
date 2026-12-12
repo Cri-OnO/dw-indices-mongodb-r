@@ -1,0 +1,145 @@
+{
+    "consulta": {
+        "find": "articulos_20261211_230614_7436",
+        "filter": {
+            "visitas": {
+                "$gt": 45000
+            }
+        },
+        "projection": {
+            "_id": 0,
+            "id_articulo": 1,
+            "titulo": 1
+        },
+        "limit": 500100,
+        "singleBatch": true
+    },
+    "winningPlan": {
+        "isCached": false,
+        "stage": "LIMIT",
+        "limitAmount": 500100,
+        "inputStage": {
+            "stage": "PROJECTION_SIMPLE",
+            "transformBy": {
+                "_id": 0,
+                "id_articulo": 1,
+                "titulo": 1
+            },
+            "inputStage": {
+                "stage": "FETCH",
+                "inputStage": {
+                    "stage": "IXSCAN",
+                    "keyPattern": {
+                        "visitas": 1
+                    },
+                    "indexName": "visitas_asc",
+                    "isMultiKey": false,
+                    "multiKeyPaths": {
+                        "visitas": [
+
+                        ]
+                    },
+                    "isUnique": false,
+                    "isSparse": false,
+                    "isPartial": false,
+                    "indexVersion": 2,
+                    "direction": "forward",
+                    "indexBounds": {
+                        "visitas": [
+                            "(45000, inf.0]"
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "executionStats": {
+        "executionSuccess": true,
+        "nReturned": 50248,
+        "executionTimeMillis": 89,
+        "totalKeysExamined": 50248,
+        "totalDocsExamined": 50248,
+        "executionStages": {
+            "isCached": false,
+            "stage": "LIMIT",
+            "nReturned": 50248,
+            "executionTimeMillisEstimate": 85,
+            "works": 50249,
+            "advanced": 50248,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 4,
+            "restoreState": 4,
+            "isEOF": 1,
+            "limitAmount": 500100,
+            "inputStage": {
+                "stage": "PROJECTION_SIMPLE",
+                "nReturned": 50248,
+                "executionTimeMillisEstimate": 85,
+                "works": 50249,
+                "advanced": 50248,
+                "needTime": 0,
+                "needYield": 0,
+                "saveState": 4,
+                "restoreState": 4,
+                "isEOF": 1,
+                "transformBy": {
+                    "_id": 0,
+                    "id_articulo": 1,
+                    "titulo": 1
+                },
+                "inputStage": {
+                    "stage": "FETCH",
+                    "nReturned": 50248,
+                    "executionTimeMillisEstimate": 85,
+                    "works": 50249,
+                    "advanced": 50248,
+                    "needTime": 0,
+                    "needYield": 0,
+                    "saveState": 4,
+                    "restoreState": 4,
+                    "isEOF": 1,
+                    "docsExamined": 50248,
+                    "alreadyHasObj": 0,
+                    "inputStage": {
+                        "stage": "IXSCAN",
+                        "nReturned": 50248,
+                        "executionTimeMillisEstimate": 10,
+                        "works": 50249,
+                        "advanced": 50248,
+                        "needTime": 0,
+                        "needYield": 0,
+                        "saveState": 4,
+                        "restoreState": 4,
+                        "isEOF": 1,
+                        "keyPattern": {
+                            "visitas": 1
+                        },
+                        "indexName": "visitas_asc",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                            "visitas": [
+
+                            ]
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                            "visitas": [
+                                "(45000, inf.0]"
+                            ]
+                        },
+                        "keysExamined": 50248,
+                        "seeks": 1,
+                        "dupsTested": 0,
+                        "dupsDropped": 0
+                    }
+                }
+            }
+        }
+    }
+}
+

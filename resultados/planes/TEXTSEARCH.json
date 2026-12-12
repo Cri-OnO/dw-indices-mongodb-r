@@ -1,0 +1,222 @@
+{
+    "consulta": {
+        "find": "articulos_20261211_230614_7436",
+        "filter": {
+            "$text": {
+                "$search": "archivos",
+                "$language": "spanish"
+            }
+        },
+        "projection": {
+            "_id": 0,
+            "id_articulo": 1,
+            "titulo": 1,
+            "score": {
+                "$meta": "textScore"
+            }
+        },
+        "limit": 25,
+        "singleBatch": true,
+        "sort": {
+            "score": {
+                "$meta": "textScore"
+            },
+            "id_articulo": 1
+        }
+    },
+    "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_DEFAULT",
+        "transformBy": {
+            "_id": 0,
+            "id_articulo": 1,
+            "titulo": 1,
+            "score": {
+                "$meta": "textScore"
+            }
+        },
+        "inputStage": {
+            "stage": "SORT",
+            "sortPattern": {
+                "$computed0": {
+                    "$meta": "textScore"
+                },
+                "id_articulo": 1
+            },
+            "memLimit": 104857600,
+            "limitAmount": 25,
+            "type": "default",
+            "inputStage": {
+                "stage": "TEXT_MATCH",
+                "indexPrefix": {
+
+                },
+                "indexName": "texto_es",
+                "parsedTextQuery": {
+                    "terms": [
+                        "archiv"
+                    ],
+                    "negatedTerms": [
+
+                    ],
+                    "phrases": [
+
+                    ],
+                    "negatedPhrases": [
+
+                    ]
+                },
+                "textIndexVersion": 3,
+                "inputStage": {
+                    "stage": "TEXT_OR",
+                    "inputStage": {
+                        "stage": "IXSCAN",
+                        "keyPattern": {
+                            "_fts": "text",
+                            "_ftsx": 1
+                        },
+                        "indexName": "texto_es",
+                        "isMultiKey": true,
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "backward",
+                        "indexBounds": {
+
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "executionStats": {
+        "executionSuccess": true,
+        "nReturned": 25,
+        "executionTimeMillis": 5,
+        "totalKeysExamined": 1000,
+        "totalDocsExamined": 1000,
+        "executionStages": {
+            "isCached": false,
+            "stage": "PROJECTION_DEFAULT",
+            "nReturned": 25,
+            "executionTimeMillisEstimate": 5,
+            "works": 2029,
+            "advanced": 25,
+            "needTime": 2003,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "transformBy": {
+                "_id": 0,
+                "id_articulo": 1,
+                "titulo": 1,
+                "score": {
+                    "$meta": "textScore"
+                }
+            },
+            "inputStage": {
+                "stage": "SORT",
+                "nReturned": 25,
+                "executionTimeMillisEstimate": 5,
+                "works": 2029,
+                "advanced": 25,
+                "needTime": 2003,
+                "needYield": 0,
+                "saveState": 0,
+                "restoreState": 0,
+                "isEOF": 1,
+                "sortPattern": {
+                    "$computed0": {
+                        "$meta": "textScore"
+                    },
+                    "id_articulo": 1
+                },
+                "memLimit": 104857600,
+                "limitAmount": 25,
+                "type": "default",
+                "totalDataSizeSorted": 9925,
+                "usedDisk": false,
+                "spills": 0,
+                "spilledDataStorageSize": 0,
+                "inputStage": {
+                    "stage": "TEXT_MATCH",
+                    "nReturned": 1000,
+                    "executionTimeMillisEstimate": 0,
+                    "works": 2003,
+                    "advanced": 1000,
+                    "needTime": 1002,
+                    "needYield": 0,
+                    "saveState": 0,
+                    "restoreState": 0,
+                    "isEOF": 1,
+                    "indexPrefix": {
+
+                    },
+                    "indexName": "texto_es",
+                    "parsedTextQuery": {
+                        "terms": [
+                            "archiv"
+                        ],
+                        "negatedTerms": [
+
+                        ],
+                        "phrases": [
+
+                        ],
+                        "negatedPhrases": [
+
+                        ]
+                    },
+                    "textIndexVersion": 3,
+                    "docsRejected": 0,
+                    "inputStage": {
+                        "stage": "TEXT_OR",
+                        "nReturned": 1000,
+                        "executionTimeMillisEstimate": 0,
+                        "works": 2003,
+                        "advanced": 1000,
+                        "needTime": 1002,
+                        "needYield": 0,
+                        "saveState": 0,
+                        "restoreState": 0,
+                        "isEOF": 1,
+                        "docsExamined": 1000,
+                        "inputStage": {
+                            "stage": "IXSCAN",
+                            "nReturned": 1000,
+                            "executionTimeMillisEstimate": 0,
+                            "works": 1001,
+                            "advanced": 1000,
+                            "needTime": 0,
+                            "needYield": 0,
+                            "saveState": 0,
+                            "restoreState": 0,
+                            "isEOF": 1,
+                            "keyPattern": {
+                                "_fts": "text",
+                                "_ftsx": 1
+                            },
+                            "indexName": "texto_es",
+                            "isMultiKey": true,
+                            "isUnique": false,
+                            "isSparse": false,
+                            "isPartial": false,
+                            "indexVersion": 2,
+                            "direction": "backward",
+                            "indexBounds": {
+
+                            },
+                            "keysExamined": 1000,
+                            "seeks": 1,
+                            "dupsTested": 1000,
+                            "dupsDropped": 0
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

@@ -1,0 +1,115 @@
+{
+    "consulta": {
+        "find": "articulos_20261211_230614_7436",
+        "filter": {
+            "categoria": "Preservación digital"
+        },
+        "projection": {
+            "_id": 0,
+            "id_articulo": 1,
+            "titulo": 1
+        },
+        "limit": 25,
+        "singleBatch": true,
+        "sort": {
+            "fecha_publicacion": -1
+        },
+        "hint": {
+            "$natural": 1
+        }
+    },
+    "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+            "_id": 0,
+            "id_articulo": 1,
+            "titulo": 1
+        },
+        "inputStage": {
+            "stage": "SORT",
+            "sortPattern": {
+                "fecha_publicacion": -1
+            },
+            "memLimit": 104857600,
+            "limitAmount": 25,
+            "type": "simple",
+            "inputStage": {
+                "stage": "COLLSCAN",
+                "filter": {
+                    "categoria": {
+                        "$eq": "Preservación digital"
+                    }
+                },
+                "direction": "forward"
+            }
+        }
+    },
+    "executionStats": {
+        "executionSuccess": true,
+        "nReturned": 25,
+        "executionTimeMillis": 193,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 500100,
+        "executionStages": {
+            "isCached": false,
+            "stage": "PROJECTION_SIMPLE",
+            "nReturned": 25,
+            "executionTimeMillisEstimate": 186,
+            "works": 500127,
+            "advanced": 25,
+            "needTime": 500101,
+            "needYield": 0,
+            "saveState": 10,
+            "restoreState": 10,
+            "isEOF": 1,
+            "transformBy": {
+                "_id": 0,
+                "id_articulo": 1,
+                "titulo": 1
+            },
+            "inputStage": {
+                "stage": "SORT",
+                "nReturned": 25,
+                "executionTimeMillisEstimate": 186,
+                "works": 500127,
+                "advanced": 25,
+                "needTime": 500101,
+                "needYield": 0,
+                "saveState": 10,
+                "restoreState": 10,
+                "isEOF": 1,
+                "sortPattern": {
+                    "fecha_publicacion": -1
+                },
+                "memLimit": 104857600,
+                "limitAmount": 25,
+                "type": "simple",
+                "totalDataSizeSorted": 4711,
+                "usedDisk": false,
+                "spills": 0,
+                "spilledDataStorageSize": 0,
+                "inputStage": {
+                    "stage": "COLLSCAN",
+                    "filter": {
+                        "categoria": {
+                            "$eq": "Preservación digital"
+                        }
+                    },
+                    "nReturned": 1000,
+                    "executionTimeMillisEstimate": 186,
+                    "works": 500101,
+                    "advanced": 1000,
+                    "needTime": 499100,
+                    "needYield": 0,
+                    "saveState": 10,
+                    "restoreState": 10,
+                    "isEOF": 1,
+                    "direction": "forward",
+                    "docsExamined": 500100
+                }
+            }
+        }
+    }
+}
+
